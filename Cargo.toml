@@ -1,0 +1,26 @@
+[package]
+name = "canopy"
+version = "0.1.0"
+edition = "2024"
+description = "High-concurrency cache-queue-TTL and key-routed HTTP/SSE offer relay for Mach tunnels"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+arc-swap = "1.7"
+bytes = "1.10"
+http-body-util = "0.1"
+hyper = { version = "1.6", features = ["http1", "http2", "server"] }
+hyper-util = { version = "0.1", features = ["http1", "http2", "server-auto", "tokio"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+subtle = "2.6"
+tokio = { version = "1.45", features = ["fs", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+opt-level = 3
+strip = "symbols"
+panic = "abort"
